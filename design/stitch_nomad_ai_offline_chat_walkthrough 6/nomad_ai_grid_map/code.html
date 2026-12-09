@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/>
+<title>Nomad AI — GRID MAP</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "tertiary-fixed": "#6ffbbe",
+            "surface-dim": "#cbdbf5",
+            "on-error-container": "#93000a",
+            "secondary-container": "#39b8fd",
+            "on-primary-fixed": "#390c00",
+            "tertiary-fixed-dim": "#4edea3",
+            "surface-container-highest": "#d3e4fe",
+            "error": "#ba1a1a",
+            "on-primary": "#ffffff",
+            "tertiary-container": "#00a874",
+            "on-tertiary-fixed": "#002113",
+            "surface-variant": "#d3e4fe",
+            "on-tertiary": "#ffffff",
+            "outline": "#8f7066",
+            "surface-bright": "#f8f9ff",
+            "secondary-fixed-dim": "#89ceff",
+            "on-tertiary-container": "#003421",
+            "inverse-surface": "#213145",
+            "inverse-on-surface": "#eaf1ff",
+            "outline-variant": "#e3beb3",
+            "surface-tint": "#ab3500",
+            "surface-container-high": "#dce9ff",
+            "on-tertiary-fixed-variant": "#005236",
+            "on-surface-variant": "#5b4138",
+            "on-secondary-container": "#004666",
+            "secondary-fixed": "#c9e6ff",
+            "surface-container-low": "#eff4ff",
+            "surface": "#f8f9ff",
+            "inverse-primary": "#ffb59d",
+            "on-primary-fixed-variant": "#832700",
+            "on-secondary-fixed-variant": "#004c6e",
+            "primary-container": "#ff5e1e",
+            "error-container": "#ffdad6",
+            "surface-container": "#e5eeff",
+            "primary-fixed-dim": "#ffb59d",
+            "on-secondary-fixed": "#001e2f",
+            "on-background": "#0b1c30",
+            "on-surface": "#0b1c30",
+            "background": "#f8f9ff",
+            "on-secondary": "#ffffff",
+            "on-primary-container": "#561600",
+            "primary-fixed": "#ffdbd0",
+            "tertiary": "#006c49",
+            "on-error": "#ffffff",
+            "secondary": "#006591",
+            "primary": "#ab3500",
+            "surface-container-lowest": "#ffffff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xl": "2.25rem",
+            "space-sm": "0.5rem",
+            "margin-mobile": "1rem",
+            "space-md": "1rem",
+            "margin": "1.5rem",
+            "space-lg": "1.5rem",
+            "space-xs": "0.25rem",
+            "gutter": "1rem",
+            "gutter-mobile": "0.75rem"
+          },
+          "fontFamily": {
+            "display-lg-mobile": ["Space Grotesk"],
+            "body-lg": ["Plus Jakarta Sans"],
+            "label-sm": ["JetBrains Mono"],
+            "headline-md": ["Space Grotesk"],
+            "headline-lg": ["Space Grotesk"],
+            "body-sm": ["Plus Jakarta Sans"],
+            "display-lg": ["Space Grotesk"],
+            "headline-sm": ["Space Grotesk"],
+            "body-md": ["Plus Jakarta Sans"],
+            "label-md": ["JetBrains Mono"]
+          },
+          "fontSize": {
+            "display-lg-mobile": ["34px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-lg": ["17px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "400" }],
+            "label-sm": ["10px", { "lineHeight": "14px", "letterSpacing": "0.06em", "fontWeight": "600" }],
+            "headline-md": ["22px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-lg": ["30px", { "lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "body-sm": ["13px", { "lineHeight": "18px", "letterSpacing": "0.01em", "fontWeight": "400" }],
+            "display-lg": ["44px", { "lineHeight": "52px", "letterSpacing": "-0.03em", "fontWeight": "700" }],
+            "headline-sm": ["18px", { "lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "600" }],
+            "body-md": ["15px", { "lineHeight": "22px", "letterSpacing": "0em", "fontWeight": "400" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "500" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      -webkit-tap-highlight-color: transparent;
+      font-variant-numeric: tabular-nums;
+    }
+    .pb-safe {
+      padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+    }
+    .pt-safe {
+      padding-top: max(0.5rem, env(safe-area-inset-top));
+    }
+    @keyframes pulse-ring {
+      0% { transform: scale(0.85); opacity: 0.75; }
+      70% { transform: scale(1.65); opacity: 0; }
+      100% { transform: scale(1.65); opacity: 0; }
+    }
+    .animate-pulse-ring {
+      animation: pulse-ring 2.2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background min-h-screen antialiased selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- TopAppBar -->
+<header class="sticky top-0 z-40 w-full bg-surface/80 dark:bg-inverse-surface/80 backdrop-blur-xl shadow-sm dark:shadow-none pt-safe">
+<div class="flex justify-between items-center w-full px-4 py-2">
+<!-- Leading Brand -->
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container dark:text-inverse-primary" data-icon="explore">explore</span>
+<span class="text-headline-sm font-headline-sm font-bold text-on-surface dark:text-inverse-on-surface tracking-tight">Nomad AI</span>
+</div>
+<!-- Center/Right Status & SOS -->
+<div class="flex items-center gap-2">
+<div class="flex items-center gap-1.5 bg-surface-container-low px-2.5 py-1 rounded-full">
+<span class="w-2 h-2 rounded-full bg-tertiary-container animate-pulse"></span>
+<span class="font-label-sm text-label-sm text-on-surface">OFFLINE GPS</span>
+</div>
+<button class="flex items-center gap-1 bg-primary-container text-on-primary px-3 py-1 rounded-full font-label-md text-label-md font-bold active:scale-95 transition-all duration-200" onclick="triggerSOS()" type="button">
+<span class="material-symbols-outlined text-[15px]" data-icon="sos">sos</span>
+<span>SOS</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="px-margin-mobile pt-space-md pb-28 max-w-md mx-auto space-y-space-md">
+<!-- 1. Compass Section -->
+<section class="bg-surface-container-lowest rounded-xl p-space-md shadow-[0_8px_30px_rgba(15,23,42,0.05),0_1px_3px_rgba(15,23,42,0.04)] flex flex-col items-center">
+<div class="w-full flex justify-between items-center mb-2">
+<span class="font-label-sm text-label-sm text-on-surface-variant">TACTICAL COMPASS</span>
+<span class="font-label-sm text-label-sm text-secondary bg-secondary-fixed/50 px-2 py-0.5 rounded-full">TRUE NORTH</span>
+</div>
+<!-- Circular Compass Dial -->
+<div class="relative w-56 h-56 flex items-center justify-center my-1">
+<svg class="w-full h-full" viewbox="0 0 220 220">
+<!-- Outer Dial Ring -->
+<circle cx="110" cy="110" fill="none" r="102" stroke="#dce9ff" stroke-width="1.5"></circle>
+<circle cx="110" cy="110" fill="#f8f9ff" r="88" stroke="#e5eeff" stroke-width="1"></circle>
+<!-- Degree Ticks (every 15 deg) -->
+<g opacity="0.55" stroke="#8f7066" stroke-width="1.2">
+<line transform="rotate(0 110 110)" x1="110" x2="110" y1="10" y2="18"></line>
+<line transform="rotate(15 110 110)" x1="110" x2="110" y1="10" y2="15"></line>
+<line transform="rotate(30 110 110)" x1="110" x2="110" y1="10" y2="15"></line>
+<line transform="rotate(45 110 110)" x1="110" x2="110" y1="10" y2="18"></line>
+<line transform="rotate(60 110 110)" x1="110" x2="110" y1="10" y2="15"></line>
+<line transform="rotate(75 110 110)" x1="110" x2="110" y1="10" y2="15"></line>
+<line transform="rotate(90 110 110)" x1="110" x2="110" y1="10" y2="18"></line>
+<line transform="rotate(105 110 110)" x1="110" x2="110" y1="10" y2="15"></line>
+<line transform="rotate(120 110 110)" x1="110" x2="110" y1="10" y2="15"></line>
+<line transform="rotate(135 110 110)" x1="110" x2="110" y1="10" y2="18"></line>
+<line transform="rotate(150 110 110)" x1="110" x2="110" y1="10" y2="15"></line>
+<line transform="rotate(165 110 110)" x1="110" x2="110" y1="10" y2="15"></line>
+<line transform="rotate(180 110 110)" x1="110" x2="110" y1="10" y2="18"></line>
+<line transform="rotate(195 110 110)" x1="110" x2="110" y1="10" y2="15"></line>
+<line transform="rotate(210 110 110)" x1="110" x2="110" y1="10" y2="15"></line>
+<line transform="rotate(225 110 110)" x1="110" x2="110" y1="10" y2="18"></line>
+<line transform="rotate(240 110 110)" x1="110" x2="110" y1="10" y2="15"></line>
+<line transform="rotate(255 110 110)" x1="110" x2="110" y1="10" y2="15"></line>
+<line transform="rotate(270 110 110)" x1="110" x2="110" y1="10" y2="18"></line>
+<line transform="rotate(285 110 110)" x1="110" x2="110" y1="10" y2="15"></line>
+<line transform="rotate(300 110 110)" x1="110" x2="110" y1="10" y2="15"></line>
+<line transform="rotate(315 110 110)" x1="110" x2="110" y1="10" y2="18"></line>
+<line transform="rotate(330 110 110)" x1="110" x2="110" y1="10" y2="15"></line>
+<line transform="rotate(345 110 110)" x1="110" x2="110" y1="10" y2="15"></line>
+</g>
+<!-- Cardinal Labels -->
+<text fill="#ff5e1e" font-family="JetBrains Mono" font-size="12" font-weight="700" text-anchor="middle" x="110" y="32">N</text>
+<text fill="#0b1c30" font-family="JetBrains Mono" font-size="11" font-weight="600" text-anchor="middle" x="192" y="114">E</text>
+<text fill="#0b1c30" font-family="JetBrains Mono" font-size="11" font-weight="600" text-anchor="middle" x="110" y="196">S</text>
+<text fill="#0b1c30" font-family="JetBrains Mono" font-size="11" font-weight="600" text-anchor="middle" x="28" y="114">W</text>
+<!-- Intercardinal Labels -->
+<text fill="#5b4138" font-family="JetBrains Mono" font-size="9" font-weight="500" text-anchor="middle" x="166" y="56">NE</text>
+<text fill="#5b4138" font-family="JetBrains Mono" font-size="9" font-weight="500" text-anchor="middle" x="166" y="170">SE</text>
+<text fill="#5b4138" font-family="JetBrains Mono" font-size="9" font-weight="500" text-anchor="middle" x="54" y="170">SW</text>
+<text fill="#5b4138" font-family="JetBrains Mono" font-size="9" font-weight="500" text-anchor="middle" x="54" y="56">NW</text>
+<!-- Heading Needle pointing to 312 deg -->
+<g transform="rotate(312 110 110)">
+<polygon fill="#ff5e1e" points="110,22 116,110 110,100 104,110"></polygon>
+<polygon fill="#cbdbf5" points="110,198 114,110 110,118 106,110"></polygon>
+</g>
+<!-- Center Cap -->
+<circle cx="110" cy="110" fill="#ffffff" r="34" stroke="#e5eeff" stroke-width="1.5"></circle>
+</svg>
+<!-- Center Heading Readout -->
+<div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+<span class="font-headline-md text-headline-md text-on-surface leading-none">312°</span>
+<span class="font-label-sm text-label-sm text-primary-container mt-0.5">NW</span>
+</div>
+</div>
+<!-- Magnetic Declination Note -->
+<div class="w-full flex items-center justify-center gap-1.5 pt-2 border-t border-surface-container">
+<span class="material-symbols-outlined text-[14px] text-on-surface-variant" data-icon="explore">explore</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">MAGNETIC DECLINATION +11.4° E</span>
+</div>
+</section>
+<!-- 2. Position Telemetry Card -->
+<section class="bg-surface-container-lowest rounded-xl p-space-md shadow-[0_8px_30px_rgba(15,23,42,0.05),0_1px_3px_rgba(15,23,42,0.04)]">
+<div class="flex justify-between items-center mb-3">
+<span class="font-label-sm text-label-sm text-on-surface-variant">POSITION TELEMETRY</span>
+<div class="flex items-center gap-1.5 bg-tertiary-fixed/40 px-2.5 py-0.5 rounded-full">
+<span class="w-2 h-2 rounded-full bg-tertiary-container"></span>
+<span class="font-label-sm text-label-sm text-on-tertiary-fixed-variant">Accurate to ±10 m</span>
+</div>
+</div>
+<div class="grid grid-cols-3 gap-2">
+<div class="bg-surface-container-low rounded-lg p-2.5">
+<span class="block font-label-sm text-label-sm text-on-surface-variant mb-1">LATITUDE</span>
+<span class="block font-label-md text-label-md text-on-surface font-bold">44.4280° N</span>
+</div>
+<div class="bg-surface-container-low rounded-lg p-2.5">
+<span class="block font-label-sm text-label-sm text-on-surface-variant mb-1">LONGITUDE</span>
+<span class="block font-label-md text-label-md text-on-surface font-bold">110.5885° W</span>
+</div>
+<div class="bg-surface-container-low rounded-lg p-2.5">
+<span class="block font-label-sm text-label-sm text-on-surface-variant mb-1">ALTITUDE</span>
+<span class="block font-label-md text-label-md text-on-surface font-bold">2,418 m</span>
+</div>
+</div>
+</section>
+<!-- 3. Daylight & Moon Card -->
+<section class="bg-surface-container-lowest rounded-xl p-space-md shadow-[0_8px_30px_rgba(15,23,42,0.05),0_1px_3px_rgba(15,23,42,0.04)]">
+<div class="flex justify-between items-center mb-3">
+<span class="font-label-sm text-label-sm text-on-surface-variant">DAYLIGHT &amp; MOON</span>
+<span class="font-label-sm text-label-sm text-primary bg-primary-fixed px-2.5 py-0.5 rounded-full">First light in 2h 14m</span>
+</div>
+<div class="grid grid-cols-2 gap-2 mb-3">
+<div class="flex items-center gap-2.5 bg-surface-container-low rounded-lg p-2.5">
+<span class="material-symbols-outlined text-primary-container" data-icon="wb_twilight">wb_twilight</span>
+<div>
+<span class="block font-label-sm text-label-sm text-on-surface-variant">SUNRISE</span>
+<span class="font-label-md text-label-md text-on-surface font-bold">06:18</span>
+</div>
+</div>
+<div class="flex items-center gap-2.5 bg-surface-container-low rounded-lg p-2.5">
+<span class="material-symbols-outlined text-secondary" data-icon="nights_stay">nights_stay</span>
+<div>
+<span class="block font-label-sm text-label-sm text-on-surface-variant">SUNSET</span>
+<span class="font-label-md text-label-md text-on-surface font-bold">19:42</span>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between bg-surface-container-low rounded-lg px-3 py-2">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-on-surface text-[18px]" data-icon="bedtime">bedtime</span>
+<span class="font-body-sm text-body-sm text-on-surface font-medium">68% Lit · Waxing Gibbous</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">ILLUM</span>
+</div>
+</section>
+<!-- 4. Offline Topo Map Card -->
+<section class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-[0_8px_30px_rgba(15,23,42,0.05),0_1px_3px_rgba(15,23,42,0.04)]">
+<div class="relative h-48 w-full bg-surface-container-low overflow-hidden">
+<!-- Vector Topographic Contour Map SVG -->
+<svg class="w-full h-full" preserveaspectratio="xMidYMid slice" viewbox="0 0 400 200">
+<rect fill="#eff4ff" height="200" width="400"></rect>
+<!-- Grid Lines -->
+<g stroke="#dce9ff" stroke-width="0.75">
+<line x1="80" x2="80" y1="0" y2="200"></line>
+<line x1="160" x2="160" y1="0" y2="200"></line>
+<line x1="240" x2="240" y1="0" y2="200"></line>
+<line x1="320" x2="320" y1="0" y2="200"></line>
+<line x1="0" x2="400" y1="50" y2="50"></line>
+<line x1="0" x2="400" y1="100" y2="100"></line>
+<line x1="0" x2="400" y1="150" y2="150"></line>
+</g>
+<!-- Elevation Contour Lines -->
+<g fill="none" opacity="0.85" stroke="#89ceff" stroke-width="1.2">
+<path d="M-20,160 C60,130 110,175 190,140 C270,105 330,135 420,90"></path>
+<path d="M-20,135 C70,105 120,145 200,115 C280,85 335,105 420,65"></path>
+<path d="M-20,110 C75,80 130,115 210,85 C290,55 340,75 420,40"></path>
+<path d="M40,210 C110,170 160,185 230,155 C300,125 350,150 420,120"></path>
+<path d="M120,35 C155,15 215,20 245,45 C275,70 250,105 210,100 C170,95 95,55 120,35 Z" stroke="#39b8fd"></path>
+<path d="M145,48 C170,35 205,38 220,52 C235,66 218,84 195,80 C172,76 128,60 145,48 Z" stroke="#006591" stroke-dasharray="3 2"></path>
+</g>
+<!-- Trail Path -->
+<path d="M35,180 Q115,145 195,105 T365,30" fill="none" stroke="#5b4138" stroke-dasharray="5 4" stroke-width="2"></path>
+<!-- Trail Marker Dots -->
+<circle cx="115" cy="145" fill="#0b1c30" r="3"></circle>
+<circle cx="290" cy="65" fill="#0b1c30" r="3"></circle>
+<!-- Elevation Labels -->
+<text fill="#006591" font-family="JetBrains Mono" font-size="8" font-weight="600" x="205" y="64">2480m</text>
+<text fill="#006591" font-family="JetBrains Mono" font-size="8" font-weight="500" x="260" y="130">2320m</text>
+</svg>
+<!-- Current User Orange Location Pin -->
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 flex items-center justify-center">
+<span class="absolute w-7 h-7 rounded-full bg-primary-container animate-pulse-ring"></span>
+<span class="relative w-4 h-4 rounded-full bg-primary-container border-2 border-on-primary shadow-md"></span>
+</div>
+<!-- Offline Region Badge -->
+<div class="absolute top-3 left-3 bg-surface/90 backdrop-blur-md px-2.5 py-1 rounded-full shadow-sm flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[14px] text-tertiary" data-icon="offline_pin">offline_pin</span>
+<span class="font-label-sm text-label-sm text-on-surface">OFFLINE REGION: TETON-NORTH (420 MB)</span>
+</div>
+<!-- Map Expand Utility -->
+<button class="absolute bottom-3 right-3 bg-surface/90 backdrop-blur-md p-2 rounded-full shadow-sm text-on-surface active:scale-95 transition-all" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="my_location">my_location</span>
+</button>
+</div>
+</section>
+<!-- 5. Primary Action Button & Saved Waypoints -->
+<section class="space-y-2.5">
+<button class="w-full h-[52px] bg-primary-container text-on-primary rounded-full flex items-center justify-center gap-2 font-headline-sm text-headline-sm active:scale-[0.98] transition-all duration-150" onclick="saveWaypoint()" type="button">
+<span class="material-symbols-outlined text-[20px]" data-icon="add_location_alt">add_location_alt</span>
+<span>Save Where I Am</span>
+</button>
+<button class="w-full flex items-center justify-between px-4 py-2.5 rounded-xl bg-surface-container-low text-on-surface active:scale-[0.99] transition-all" type="button">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant" data-icon="bookmark">bookmark</span>
+<span class="font-body-sm text-body-sm font-medium text-on-surface" id="waypoint-count">3 Saved Waypoints</span>
+</div>
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant" data-icon="chevron_right">chevron_right</span>
+</button>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 pb-safe pt-2 bg-surface/80 dark:bg-inverse-surface/80 backdrop-blur-xl shadow-sm dark:shadow-none">
+<!-- TACTICAL -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-3 py-1.5 hover:bg-surface-container dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface rounded-full active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="chat">chat</span>
+<span class="font-label-sm text-label-sm mt-0.5">TACTICAL</span>
+</a>
+<!-- MANUAL -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-3 py-1.5 hover:bg-surface-container dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface rounded-full active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="menu_book">menu_book</span>
+<span class="font-label-sm text-label-sm mt-0.5">MANUAL</span>
+</a>
+<!-- GRID MAP (Active) -->
+<a class="flex flex-col items-center justify-center bg-primary-container dark:bg-primary text-on-primary dark:text-on-primary rounded-full px-3 py-1.5 active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="map" style="font-variation-settings: 'FILL' 1;">map</span>
+<span class="font-label-sm text-label-sm mt-0.5">GRID MAP</span>
+</a>
+<!-- CORE -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-3 py-1.5 hover:bg-surface-container dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface rounded-full active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="memory">memory</span>
+<span class="font-label-sm text-label-sm mt-0.5">CORE</span>
+</a>
+</nav>
+<script>
+    let savedWaypoints = 3;
+    function saveWaypoint() {
+      savedWaypoints += 1;
+      const label = document.getElementById('waypoint-count');
+      label.textContent = `${savedWaypoints} Saved Waypoints`;
+    }
+    function triggerSOS() {
+      const btn = event.currentTarget;
+      btn.classList.add('ring-2', 'ring-error');
+      setTimeout(() => btn.classList.remove('ring-2', 'ring-error'), 600);
+    }
+  </script>
+</body></html>

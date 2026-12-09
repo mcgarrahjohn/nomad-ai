@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>Nomad AI — CORE</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600&amp;family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "tertiary-fixed": "#6ffbbe",
+            "surface-dim": "#cbdbf5",
+            "on-error-container": "#93000a",
+            "secondary-container": "#39b8fd",
+            "on-primary-fixed": "#390c00",
+            "tertiary-fixed-dim": "#4edea3",
+            "surface-container-highest": "#d3e4fe",
+            "error": "#ba1a1a",
+            "on-primary": "#ffffff",
+            "tertiary-container": "#00a874",
+            "on-tertiary-fixed": "#002113",
+            "surface-variant": "#d3e4fe",
+            "on-tertiary": "#ffffff",
+            "outline": "#8f7066",
+            "surface-bright": "#f8f9ff",
+            "secondary-fixed-dim": "#89ceff",
+            "on-tertiary-container": "#003421",
+            "inverse-surface": "#213145",
+            "inverse-on-surface": "#eaf1ff",
+            "outline-variant": "#e3beb3",
+            "surface-tint": "#ab3500",
+            "surface-container-high": "#dce9ff",
+            "on-tertiary-fixed-variant": "#005236",
+            "on-surface-variant": "#5b4138",
+            "on-secondary-container": "#004666",
+            "secondary-fixed": "#c9e6ff",
+            "surface-container-low": "#eff4ff",
+            "surface": "#f8f9ff",
+            "inverse-primary": "#ffb59d",
+            "on-primary-fixed-variant": "#832700",
+            "on-secondary-fixed-variant": "#004c6e",
+            "primary-container": "#ff5e1e",
+            "error-container": "#ffdad6",
+            "surface-container": "#e5eeff",
+            "primary-fixed-dim": "#ffb59d",
+            "on-secondary-fixed": "#001e2f",
+            "on-background": "#0b1c30",
+            "on-surface": "#0b1c30",
+            "background": "#f8f9ff",
+            "on-secondary": "#ffffff",
+            "on-primary-container": "#561600",
+            "primary-fixed": "#ffdbd0",
+            "tertiary": "#006c49",
+            "on-error": "#ffffff",
+            "secondary": "#006591",
+            "primary": "#ab3500",
+            "surface-container-lowest": "#ffffff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xl": "2.25rem",
+            "space-sm": "0.5rem",
+            "margin-mobile": "1rem",
+            "space-md": "1rem",
+            "margin": "1.5rem",
+            "space-lg": "1.5rem",
+            "space-xs": "0.25rem",
+            "gutter": "1rem",
+            "gutter-mobile": "0.75rem"
+          },
+          "fontFamily": {
+            "display-lg-mobile": [
+              "Space Grotesk"
+            ],
+            "body-lg": [
+              "Plus Jakarta Sans"
+            ],
+            "label-sm": [
+              "JetBrains Mono"
+            ],
+            "headline-md": [
+              "Space Grotesk"
+            ],
+            "headline-lg": [
+              "Space Grotesk"
+            ],
+            "body-sm": [
+              "Plus Jakarta Sans"
+            ],
+            "display-lg": [
+              "Space Grotesk"
+            ],
+            "headline-sm": [
+              "Space Grotesk"
+            ],
+            "body-md": [
+              "Plus Jakarta Sans"
+            ],
+            "label-md": [
+              "JetBrains Mono"
+            ]
+          },
+          "fontSize": {
+            "display-lg-mobile": [
+              "34px",
+              {
+                "lineHeight": "40px",
+                "letterSpacing": "-0.02em",
+                "fontWeight": "700"
+              }
+            ],
+            "body-lg": [
+              "17px",
+              {
+                "lineHeight": "24px",
+                "letterSpacing": "-0.01em",
+                "fontWeight": "400"
+              }
+            ],
+            "label-sm": [
+              "10px",
+              {
+                "lineHeight": "14px",
+                "letterSpacing": "0.06em",
+                "fontWeight": "600"
+              }
+            ],
+            "headline-md": [
+              "22px",
+              {
+                "lineHeight": "28px",
+                "letterSpacing": "-0.01em",
+                "fontWeight": "600"
+              }
+            ],
+            "headline-lg": [
+              "30px",
+              {
+                "lineHeight": "38px",
+                "letterSpacing": "-0.02em",
+                "fontWeight": "600"
+              }
+            ],
+            "body-sm": [
+              "13px",
+              {
+                "lineHeight": "18px",
+                "letterSpacing": "0.01em",
+                "fontWeight": "400"
+              }
+            ],
+            "display-lg": [
+              "44px",
+              {
+                "lineHeight": "52px",
+                "letterSpacing": "-0.03em",
+                "fontWeight": "700"
+              }
+            ],
+            "headline-sm": [
+              "18px",
+              {
+                "lineHeight": "24px",
+                "letterSpacing": "0em",
+                "fontWeight": "600"
+              }
+            ],
+            "body-md": [
+              "15px",
+              {
+                "lineHeight": "22px",
+                "letterSpacing": "0em",
+                "fontWeight": "400"
+              }
+            ],
+            "label-md": [
+              "12px",
+              {
+                "lineHeight": "16px",
+                "letterSpacing": "0.04em",
+                "fontWeight": "500"
+              }
+            ]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    .pb-safe {
+      padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+    }
+    .pt-safe {
+      padding-top: max(0.5rem, env(safe-area-inset-top));
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md text-body-md antialiased min-h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="sticky top-0 z-40 w-full bg-surface/80 dark:bg-inverse-surface/80 backdrop-blur-xl shadow-sm dark:shadow-none pt-safe">
+<div class="flex justify-between items-center w-full px-4 py-2">
+<!-- Brand Logo -->
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container" data-icon="explore" style="font-variation-settings: 'FILL' 1;">explore</span>
+<span class="text-headline-sm font-headline-sm font-bold text-on-surface dark:text-inverse-on-surface tracking-tight">Nomad AI</span>
+</div>
+<!-- Air-Gapped Status Pill -->
+<div class="flex items-center gap-1.5 bg-surface-container-lowest px-2.5 py-1 rounded-full shadow-sm">
+<span class="w-2 h-2 rounded-full bg-tertiary-container animate-pulse"></span>
+<span class="font-label-sm text-label-sm text-on-surface tracking-wider">AIR-GAPPED · ON-DEVICE NPU</span>
+</div>
+<!-- SOS Button -->
+<button class="bg-primary-container text-on-primary font-label-md text-label-md font-bold px-3 py-1.5 rounded-full active:scale-95 transition-all duration-200 flex items-center gap-1" type="button">
+<span>SOS</span>
+</button>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 w-full max-w-md mx-auto px-margin-mobile pt-space-md pb-28 flex flex-col gap-space-lg">
+<!-- 1. System Telemetry Summary Strip -->
+<section aria-label="System Telemetry">
+<div class="grid grid-cols-3 gap-gutter-mobile bg-surface-container-lowest rounded-xl p-3 shadow-sm">
+<div class="flex flex-col gap-0.5">
+<span class="font-label-sm text-label-sm text-on-surface-variant">NPU</span>
+<div class="flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary-container"></span>
+<span class="font-label-md text-label-md text-on-surface font-semibold">Active</span>
+</div>
+</div>
+<div class="flex flex-col gap-0.5 border-l border-surface-container pl-2.5">
+<span class="font-label-sm text-label-sm text-on-surface-variant">RAM</span>
+<span class="font-label-md text-label-md text-on-surface font-semibold">1.8 / 6 GB</span>
+</div>
+<div class="flex flex-col gap-0.5 border-l border-surface-container pl-2.5">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Storage</span>
+<span class="font-label-md text-label-md text-on-surface font-semibold">4.2 GB Free</span>
+</div>
+</div>
+</section>
+<!-- 2. Model Selection Section -->
+<section aria-label="Select Local Model" class="flex flex-col gap-space-sm">
+<div class="flex items-center justify-between px-1">
+<h1 class="font-headline-sm text-headline-sm text-on-surface">Select Local Model</h1>
+<span class="font-label-sm text-label-sm text-on-surface-variant">3 QUANTIZED</span>
+</div>
+<div class="flex flex-col gap-gutter-mobile" id="model-list">
+<!-- Card 1: Fast -->
+<button class="model-card text-left w-full bg-surface-container-lowest rounded-xl p-4 shadow-sm border-2 border-transparent hover:bg-surface-container-low active:scale-95 transition-all duration-200 flex flex-col gap-2" data-model="fast" type="button">
+<div class="flex items-center justify-between w-full">
+<div class="flex items-center gap-2">
+<span class="font-headline-sm text-headline-sm text-on-surface">Fast</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant bg-surface-container px-2 py-0.5 rounded-full">Smaller Model</span>
+</div>
+<div class="radio-indicator w-5 h-5 rounded-full border-2 border-outline-variant flex items-center justify-center">
+<span class="radio-dot w-2.5 h-2.5 rounded-full bg-primary-container hidden"></span>
+</div>
+</div>
+<div class="flex items-center gap-2 flex-wrap">
+<span class="font-label-md text-label-md text-on-surface bg-surface-container-low px-2 py-0.5 rounded">Llama 3.2 1B · Q4</span>
+<span class="font-label-md text-label-md text-on-surface-variant">0.8 GB · ~55 tok/s</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Ultra-low battery &amp; instant quick-check answers</p>
+</button>
+<!-- Card 2: Balanced (Active by default) -->
+<button class="model-card text-left w-full bg-surface-container-lowest rounded-xl p-4 shadow-sm border-2 border-primary-container active:scale-95 transition-all duration-200 flex flex-col gap-2" data-model="balanced" type="button">
+<div class="flex items-center justify-between w-full">
+<div class="flex items-center gap-2">
+<span class="font-headline-sm text-headline-sm text-on-surface">Balanced</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant bg-surface-container px-2 py-0.5 rounded-full">Medium Model</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="active-badge font-label-sm text-label-sm bg-primary-container text-on-primary px-2.5 py-0.5 rounded-full">ACTIVE</span>
+<div class="radio-indicator w-5 h-5 rounded-full border-2 border-primary-container flex items-center justify-center">
+<span class="radio-dot w-2.5 h-2.5 rounded-full bg-primary-container"></span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-2 flex-wrap">
+<span class="font-label-md text-label-md text-on-surface bg-surface-container-low px-2 py-0.5 rounded">Llama 3.2 3B · Q4</span>
+<span class="font-label-md text-label-md text-on-surface-variant">2.1 GB · ~31 tok/s</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Recommended for field triage, survival &amp; daily offline chat</p>
+</button>
+<!-- Card 3: Best -->
+<button class="model-card text-left w-full bg-surface-container-lowest rounded-xl p-4 shadow-sm border-2 border-transparent hover:bg-surface-container-low active:scale-95 transition-all duration-200 flex flex-col gap-2" data-model="best" type="button">
+<div class="flex items-center justify-between w-full">
+<div class="flex items-center gap-2">
+<span class="font-headline-sm text-headline-sm text-on-surface">Best</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant bg-surface-container px-2 py-0.5 rounded-full">Larger Model</span>
+</div>
+<div class="radio-indicator w-5 h-5 rounded-full border-2 border-outline-variant flex items-center justify-center">
+<span class="radio-dot w-2.5 h-2.5 rounded-full bg-primary-container hidden"></span>
+</div>
+</div>
+<div class="flex items-center gap-2 flex-wrap">
+<span class="font-label-md text-label-md text-on-surface bg-surface-container-low px-2 py-0.5 rounded">Llama 3.1 8B · Q4</span>
+<span class="font-label-md text-label-md text-on-surface-variant">4.7 GB · ~14 tok/s</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Maximum reasoning depth for complex medical &amp; technical queries</p>
+</button>
+</div>
+</section>
+<!-- 3. Offline & Privacy Controls Card -->
+<section aria-label="Offline and Privacy Controls" class="flex flex-col gap-space-sm">
+<h2 class="font-headline-sm text-headline-sm text-on-surface px-1">Offline &amp; Privacy Controls</h2>
+<div class="bg-surface-container-lowest rounded-xl p-4 shadow-sm flex flex-col divide-y divide-surface-container">
+<!-- Toggle 1: True Air-Gap Mode -->
+<div class="flex items-center justify-between gap-3 pb-3.5">
+<div class="flex flex-col gap-0.5">
+<span class="font-body-md text-body-md font-semibold text-on-surface">True Air-Gap Mode</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Blocks all network requests; 100% local inference</span>
+</div>
+<button aria-checked="true" class="ios-toggle relative inline-flex h-7 w-12 shrink-0 cursor-pointer rounded-full bg-primary-container transition-colors duration-200 ease-in-out focus:outline-none" role="switch" type="button">
+<span class="toggle-thumb translate-x-5 pointer-events-none inline-block h-6 w-6 transform rounded-full bg-on-primary shadow-sm ring-0 transition duration-200 ease-in-out mt-0.5 ml-0.5"></span>
+</button>
+</div>
+<!-- Toggle 2: Auto-Unload on Low Battery -->
+<div class="flex items-center justify-between gap-3 pt-3.5">
+<div class="flex flex-col gap-0.5">
+<span class="font-body-md text-body-md font-semibold text-on-surface">Auto-Unload on Low Battery (&lt;15%)</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Preserves critical power for SOS &amp; GPS</span>
+</div>
+<button aria-checked="true" class="ios-toggle relative inline-flex h-7 w-12 shrink-0 cursor-pointer rounded-full bg-primary-container transition-colors duration-200 ease-in-out focus:outline-none" role="switch" type="button">
+<span class="toggle-thumb translate-x-5 pointer-events-none inline-block h-6 w-6 transform rounded-full bg-on-primary shadow-sm ring-0 transition duration-200 ease-in-out mt-0.5 ml-0.5"></span>
+</button>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 pb-safe pt-2 bg-surface/80 dark:bg-inverse-surface/80 backdrop-blur-xl shadow-sm dark:shadow-none">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-3 py-1.5 hover:bg-surface-container dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface rounded-full active:scale-95 transition-all duration-200" href="#tactical">
+<span class="material-symbols-outlined" data-icon="chat">chat</span>
+<span class="font-label-sm text-label-sm mt-0.5">TACTICAL</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-3 py-1.5 hover:bg-surface-container dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface rounded-full active:scale-95 transition-all duration-200" href="#manual">
+<span class="material-symbols-outlined" data-icon="menu_book">menu_book</span>
+<span class="font-label-sm text-label-sm mt-0.5">MANUAL</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-3 py-1.5 hover:bg-surface-container dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface rounded-full active:scale-95 transition-all duration-200" href="#grid-map">
+<span class="material-symbols-outlined" data-icon="map">map</span>
+<span class="font-label-sm text-label-sm mt-0.5">GRID MAP</span>
+</a>
+<a aria-current="page" class="flex flex-col items-center justify-center bg-primary-container dark:bg-primary text-on-primary dark:text-on-primary rounded-full px-3 py-1.5 active:scale-95 transition-all duration-200" href="#core">
+<span class="material-symbols-outlined" data-icon="memory" style="font-variation-settings: 'FILL' 1;">memory</span>
+<span class="font-label-sm text-label-sm mt-0.5">CORE</span>
+</a>
+</nav>
+<script>
+    // Interactive Model Selection
+    const modelCards = document.querySelectorAll('.model-card');
+    modelCards.forEach(card => {
+      card.addEventListener('click', () => {
+        modelCards.forEach(c => {
+          c.classList.remove('border-primary-container');
+          c.classList.add('border-transparent');
+          const badge = c.querySelector('.active-badge');
+          if (badge) badge.remove();
+          const radio = c.querySelector('.radio-indicator');
+          radio.classList.remove('border-primary-container');
+          radio.classList.add('border-outline-variant');
+          c.querySelector('.radio-dot').classList.add('hidden');
+        });
+
+        card.classList.remove('border-transparent');
+        card.classList.add('border-primary-container');
+        const radio = card.querySelector('.radio-indicator');
+        radio.classList.remove('border-outline-variant');
+        radio.classList.add('border-primary-container');
+        card.querySelector('.radio-dot').classList.remove('hidden');
+
+        if (!card.querySelector('.active-badge')) {
+          const badge = document.createElement('span');
+          badge.className = 'active-badge font-label-sm text-label-sm bg-primary-container text-on-primary px-2.5 py-0.5 rounded-full';
+          badge.textContent = 'ACTIVE';
+          radio.parentNode.insertBefore(badge, radio);
+        }
+      });
+    });
+
+    // Interactive iOS Toggles
+    const toggles = document.querySelectorAll('.ios-toggle');
+    toggles.forEach(toggle => {
+      toggle.addEventListener('click', () => {
+        const isChecked = toggle.getAttribute('aria-checked') === 'true';
+        toggle.setAttribute('aria-checked', !isChecked);
+        const thumb = toggle.querySelector('.toggle-thumb');
+        if (isChecked) {
+          toggle.classList.remove('bg-primary-container');
+          toggle.classList.add('bg-surface-container-highest');
+          thumb.classList.remove('translate-x-5');
+          thumb.classList.add('translate-x-0');
+        } else {
+          toggle.classList.remove('bg-surface-container-highest');
+          toggle.classList.add('bg-primary-container');
+          thumb.classList.remove('translate-x-0');
+          thumb.classList.add('translate-x-5');
+        }
+      });
+    });
+  </script>
+</body></html>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- Raises the app's memory ceiling above the default jetsam limit on
+	     devices that support it. Required here because the "Best" tier is a
+	     5 GB Q4_K_M model: llama.cpp memory-maps the weights, so most of that
+	     is evictable file-backed memory, but the KV cache and compute buffers
+	     are not, and on top of a loaded vision or speech model the default
+	     limit is reachable. Without this the app is killed mid-generation
+	     rather than slowed down. -->
+	<key>com.apple.developer.kernel.increased-memory-limit</key>
+	<true/>
+	<!-- Lets the mapped weights occupy a large virtual address space, which is
+	     what makes mmap of a multi-gigabyte GGUF viable in the first place. -->
+	<key>com.apple.developer.kernel.extended-virtual-addressing</key>
+	<true/>
+</dict>
+</plist>

@@ -1,0 +1,16 @@
+# Native dependencies — cloned and built locally, see README
+deps/
+
+# Build output
+build/
+DerivedData/
+*.xcuserstate
+xcuserdata/
+*.xcworkspace/xcuserdata/
+
+# Downloaded models (fetched by the app at runtime)
+*.gguf
+*.bin.download
+
+# macOS
+.DS_Store

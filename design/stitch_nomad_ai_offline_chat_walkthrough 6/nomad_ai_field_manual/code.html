@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/>
+<title>Nomad AI — MANUAL</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600&amp;family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "tertiary-fixed": "#6ffbbe",
+            "surface-dim": "#cbdbf5",
+            "on-error-container": "#93000a",
+            "secondary-container": "#39b8fd",
+            "on-primary-fixed": "#390c00",
+            "tertiary-fixed-dim": "#4edea3",
+            "surface-container-highest": "#d3e4fe",
+            "error": "#ba1a1a",
+            "on-primary": "#ffffff",
+            "tertiary-container": "#00a874",
+            "on-tertiary-fixed": "#002113",
+            "surface-variant": "#d3e4fe",
+            "on-tertiary": "#ffffff",
+            "outline": "#8f7066",
+            "surface-bright": "#f8f9ff",
+            "secondary-fixed-dim": "#89ceff",
+            "on-tertiary-container": "#003421",
+            "inverse-surface": "#213145",
+            "inverse-on-surface": "#eaf1ff",
+            "outline-variant": "#e3beb3",
+            "surface-tint": "#ab3500",
+            "surface-container-high": "#dce9ff",
+            "on-tertiary-fixed-variant": "#005236",
+            "on-surface-variant": "#5b4138",
+            "on-secondary-container": "#004666",
+            "secondary-fixed": "#c9e6ff",
+            "surface-container-low": "#eff4ff",
+            "surface": "#f8f9ff",
+            "inverse-primary": "#ffb59d",
+            "on-primary-fixed-variant": "#832700",
+            "on-secondary-fixed-variant": "#004c6e",
+            "primary-container": "#ff5e1e",
+            "error-container": "#ffdad6",
+            "surface-container": "#e5eeff",
+            "primary-fixed-dim": "#ffb59d",
+            "on-secondary-fixed": "#001e2f",
+            "on-background": "#0b1c30",
+            "on-surface": "#0b1c30",
+            "background": "#f8f9ff",
+            "on-secondary": "#ffffff",
+            "on-primary-container": "#561600",
+            "primary-fixed": "#ffdbd0",
+            "tertiary": "#006c49",
+            "on-error": "#ffffff",
+            "secondary": "#006591",
+            "primary": "#ab3500",
+            "surface-container-lowest": "#ffffff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xl": "2.25rem",
+            "space-sm": "0.5rem",
+            "margin-mobile": "1rem",
+            "space-md": "1rem",
+            "margin": "1.5rem",
+            "space-lg": "1.5rem",
+            "space-xs": "0.25rem",
+            "gutter": "1rem",
+            "gutter-mobile": "0.75rem"
+          },
+          "fontFamily": {
+            "display-lg-mobile": ["Space Grotesk"],
+            "body-lg": ["Plus Jakarta Sans"],
+            "label-sm": ["JetBrains Mono"],
+            "headline-md": ["Space Grotesk"],
+            "headline-lg": ["Space Grotesk"],
+            "body-sm": ["Plus Jakarta Sans"],
+            "display-lg": ["Space Grotesk"],
+            "headline-sm": ["Space Grotesk"],
+            "body-md": ["Plus Jakarta Sans"],
+            "label-md": ["JetBrains Mono"]
+          },
+          "fontSize": {
+            "display-lg-mobile": ["34px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-lg": ["17px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "400" }],
+            "label-sm": ["10px", { "lineHeight": "14px", "letterSpacing": "0.06em", "fontWeight": "600" }],
+            "headline-md": ["22px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-lg": ["30px", { "lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "body-sm": ["13px", { "lineHeight": "18px", "letterSpacing": "0.01em", "fontWeight": "400" }],
+            "display-lg": ["44px", { "lineHeight": "52px", "letterSpacing": "-0.03em", "fontWeight": "700" }],
+            "headline-sm": ["18px", { "lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "600" }],
+            "body-md": ["15px", { "lineHeight": "22px", "letterSpacing": "0em", "fontWeight": "400" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "500" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    body {
+      -webkit-tap-highlight-color: transparent;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md text-body-md antialiased selection:bg-primary-fixed selection:text-on-primary-fixed min-h-screen pb-28">
+<!-- TopAppBar -->
+<header class="sticky top-0 z-40 bg-surface/80 dark:bg-inverse-surface/80 backdrop-blur-xl shadow-sm dark:shadow-none">
+<div class="flex justify-between items-center w-full px-4 py-2.5">
+<div class="flex items-center gap-2.5">
+<div class="w-9 h-9 rounded-full bg-surface-container-low flex items-center justify-center text-primary-container">
+<span class="material-symbols-outlined text-[20px]">explore</span>
+</div>
+<div class="flex flex-col">
+<span class="text-headline-sm font-headline-sm font-bold text-on-surface dark:text-inverse-on-surface tracking-tight leading-none">Nomad AI</span>
+<div class="flex items-center gap-1.5 mt-1">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary-container animate-pulse"></span>
+<span class="font-label-sm text-label-sm text-tertiary tracking-wider">OFFLINE LIBRARY · 100% LOCAL</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button class="flex items-center gap-1 bg-primary-container text-on-primary px-3 py-1.5 rounded-full font-label-md text-label-md font-semibold active:scale-95 transition-all duration-200 shadow-sm" type="button">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">sos</span>
+<span>SOS</span>
+</button>
+<button aria-label="Settings" class="w-9 h-9 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container hover:text-on-surface active:scale-95 transition-all duration-200" type="button">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="px-margin-mobile pt-4 space-y-5 max-w-md mx-auto">
+<!-- 1. Search & Quick Filter Bar -->
+<section class="space-y-3">
+<div class="relative flex items-center">
+<span class="material-symbols-outlined text-on-surface-variant absolute left-3.5 text-[20px] pointer-events-none">search</span>
+<input class="w-full h-12 pl-11 pr-4 bg-surface-container-lowest text-on-surface placeholder:text-on-surface-variant/70 font-body-md text-body-md rounded-xl border border-surface-variant/80 focus:border-primary-container focus:ring-1 focus:ring-primary-container focus:outline-none transition-all shadow-sm" id="manual-search" placeholder="Search survival manuals, knots, first aid..." type="text"/>
+</div>
+<!-- Horizontal Filter Chips -->
+<div class="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5" id="filter-chips">
+<button class="filter-chip shrink-0 h-7 px-3.5 rounded-full bg-on-surface text-surface font-label-sm text-label-sm transition-all active:scale-95" data-filter="All" type="button">All</button>
+<button class="filter-chip shrink-0 h-7 px-3.5 rounded-full bg-surface-container-low text-on-surface-variant border border-surface-variant/70 font-label-sm text-label-sm hover:bg-surface-container transition-all active:scale-95" data-filter="Medical" type="button">Medical</button>
+<button class="filter-chip shrink-0 h-7 px-3.5 rounded-full bg-surface-container-low text-on-surface-variant border border-surface-variant/70 font-label-sm text-label-sm hover:bg-surface-container transition-all active:scale-95" data-filter="Shelter" type="button">Shelter</button>
+<button class="filter-chip shrink-0 h-7 px-3.5 rounded-full bg-surface-container-low text-on-surface-variant border border-surface-variant/70 font-label-sm text-label-sm hover:bg-surface-container transition-all active:scale-95" data-filter="Water" type="button">Water</button>
+<button class="filter-chip shrink-0 h-7 px-3.5 rounded-full bg-surface-container-low text-on-surface-variant border border-surface-variant/70 font-label-sm text-label-sm hover:bg-surface-container transition-all active:scale-95" data-filter="Signaling" type="button">Signaling</button>
+</div>
+</section>
+<!-- 2. Quick-Access Emergency Banner -->
+<section>
+<div class="relative overflow-hidden rounded-xl bg-inverse-surface text-inverse-on-surface p-4 shadow-md">
+<div class="flex items-center justify-between gap-3">
+<div class="space-y-1">
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-primary-container"></span>
+<span class="font-label-sm text-label-sm text-primary-fixed">RAPID PROTOCOL</span>
+</div>
+<h2 class="font-headline-sm text-headline-sm font-bold text-inverse-on-surface">Emergency Triage &amp; Hypothermia</h2>
+<p class="font-body-sm text-body-sm text-inverse-on-surface/80">Immediate cold-exposure &amp; trauma checklist</p>
+</div>
+<button class="shrink-0 bg-primary-container text-on-primary px-3.5 py-2 rounded-full font-label-sm text-label-sm font-semibold active:scale-95 transition-all" type="button">
+            OPEN GUIDE
+          </button>
+</div>
+</div>
+</section>
+<!-- 3. Offline Survival Manuals Grid/List -->
+<section class="space-y-3">
+<div class="flex items-center justify-between">
+<h3 class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Field Manuals</h3>
+<span class="font-label-sm text-label-sm text-on-surface-variant" id="manual-count">6 PACKS READY</span>
+</div>
+<div class="grid grid-cols-1 gap-3" id="manuals-grid">
+<!-- Card 1: Wilderness First Aid & Trauma -->
+<article class="manual-card bg-surface-container-lowest rounded-xl p-4 border border-surface-variant/60 shadow-sm hover:shadow-md transition-all active:scale-[0.99]" data-category="Medical">
+<div class="flex items-start justify-between gap-2 mb-2">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-error-container text-on-error-container font-label-sm text-label-sm">CRITICAL</span>
+<div class="flex items-center gap-1 text-tertiary font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span>Downloaded</span>
+</div>
+</div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface mb-1">Wilderness First Aid &amp; Trauma</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-3">Hemorrhage control, splinting, shock management, and high-altitude illness.</p>
+<div class="flex items-center justify-between pt-2.5 border-t border-surface-container-low">
+<span class="font-label-sm text-label-sm text-on-surface-variant">48 protocols</span>
+<span class="font-label-sm text-label-sm text-primary-container flex items-center gap-0.5">READ <span class="material-symbols-outlined text-[14px]">arrow_forward</span></span>
+</div>
+</article>
+<!-- Card 2: Water Purification & Hydration -->
+<article class="manual-card bg-surface-container-lowest rounded-xl p-4 border border-surface-variant/60 shadow-sm hover:shadow-md transition-all active:scale-[0.99]" data-category="Water">
+<div class="flex items-start justify-between gap-2 mb-2">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm">VITAL</span>
+<div class="flex items-center gap-1 text-tertiary font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span>Downloaded</span>
+</div>
+</div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface mb-1">Water Purification &amp; Hydration</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-3">Boiling, chemical treatment, solar disinfection, and glacial melt sourcing.</p>
+<div class="flex items-center justify-between pt-2.5 border-t border-surface-container-low">
+<span class="font-label-sm text-label-sm text-on-surface-variant">16 methods</span>
+<span class="font-label-sm text-label-sm text-primary-container flex items-center gap-0.5">READ <span class="material-symbols-outlined text-[14px]">arrow_forward</span></span>
+</div>
+</article>
+<!-- Card 3: Sub-Zero Shelter & Firecraft -->
+<article class="manual-card bg-surface-container-lowest rounded-xl p-4 border border-surface-variant/60 shadow-sm hover:shadow-md transition-all active:scale-[0.99]" data-category="Shelter">
+<div class="flex items-start justify-between gap-2 mb-2">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm">SHELTER</span>
+<div class="flex items-center gap-1 text-tertiary font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span>Downloaded</span>
+</div>
+</div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface mb-1">Sub-Zero Shelter &amp; Firecraft</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-3">Snow caves, windbreak trenches, and wet-weather ignition systems.</p>
+<div class="flex items-center justify-between pt-2.5 border-t border-surface-container-low">
+<span class="font-label-sm text-label-sm text-on-surface-variant">12 techniques</span>
+<span class="font-label-sm text-label-sm text-primary-container flex items-center gap-0.5">READ <span class="material-symbols-outlined text-[14px]">arrow_forward</span></span>
+</div>
+</article>
+<!-- Card 4: Search & Rescue (SAR) Signaling -->
+<article class="manual-card bg-surface-container-lowest rounded-xl p-4 border border-surface-variant/60 shadow-sm hover:shadow-md transition-all active:scale-[0.99]" data-category="Signaling">
+<div class="flex items-start justify-between gap-2 mb-2">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm">SIGNALING</span>
+<div class="flex items-center gap-1 text-tertiary font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span>Downloaded</span>
+</div>
+</div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface mb-1">Search &amp; Rescue (SAR) Signaling</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-3">Ground-to-air symbols, heliograph mirror aiming, and whistle codes.</p>
+<div class="flex items-center justify-between pt-2.5 border-t border-surface-container-low">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Visual, Audio, Mirror</span>
+<span class="font-label-sm text-label-sm text-primary-container flex items-center gap-0.5">READ <span class="material-symbols-outlined text-[14px]">arrow_forward</span></span>
+</div>
+</article>
+<!-- Card 5: Edible & Toxic Flora Guide -->
+<article class="manual-card bg-surface-container-lowest rounded-xl p-4 border border-surface-variant/60 shadow-sm hover:shadow-md transition-all active:scale-[0.99]" data-category="Water">
+<div class="flex items-start justify-between gap-2 mb-2">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm">BOTANY</span>
+<div class="flex items-center gap-1 text-tertiary font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span>Downloaded</span>
+</div>
+</div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface mb-1">Edible &amp; Toxic Flora Guide</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-3">Alpine berries, universal edibility test, and lookalike warnings.</p>
+<div class="flex items-center justify-between pt-2.5 border-t border-surface-container-low">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Regional Offline Pack</span>
+<span class="font-label-sm text-label-sm text-primary-container flex items-center gap-0.5">READ <span class="material-symbols-outlined text-[14px]">arrow_forward</span></span>
+</div>
+</article>
+<!-- Card 6: Essential Knots & Rigging -->
+<article class="manual-card bg-surface-container-lowest rounded-xl p-4 border border-surface-variant/60 shadow-sm hover:shadow-md transition-all active:scale-[0.99]" data-category="Shelter">
+<div class="flex items-start justify-between gap-2 mb-2">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm">RIGGING</span>
+<div class="flex items-center gap-1 text-tertiary font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span>Downloaded</span>
+</div>
+</div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface mb-1">Essential Knots &amp; Rigging</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-3">Bowline, figure-eight, clove hitch, and tensioned tarp ridgelines.</p>
+<div class="flex items-center justify-between pt-2.5 border-t border-surface-container-low">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Step-by-step diagrams</span>
+<span class="font-label-sm text-label-sm text-primary-container flex items-center gap-0.5">READ <span class="material-symbols-outlined text-[14px]">arrow_forward</span></span>
+</div>
+</article>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 pb-safe pt-2 pb-3 bg-surface/80 dark:bg-inverse-surface/80 backdrop-blur-xl shadow-sm dark:shadow-none">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-3 py-1.5 hover:bg-surface-container dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface rounded-full active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">chat</span>
+<span class="font-label-sm text-label-sm mt-0.5">TACTICAL</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container dark:bg-primary text-on-primary dark:text-on-primary rounded-full px-3 py-1.5 active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">menu_book</span>
+<span class="font-label-sm text-label-sm mt-0.5">MANUAL</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-3 py-1.5 hover:bg-surface-container dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface rounded-full active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">map</span>
+<span class="font-label-sm text-label-sm mt-0.5">GRID MAP</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-3 py-1.5 hover:bg-surface-container dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface rounded-full active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">memory</span>
+<span class="font-label-sm text-label-sm mt-0.5">CORE</span>
+</a>
+</nav>
+<script>
+    (function () {
+      const searchInput = document.getElementById('manual-search');
+      const filterChips = document.querySelectorAll('.filter-chip');
+      const cards = document.querySelectorAll('.manual-card');
+      const countLabel = document.getElementById('manual-count');
+
+      let activeFilter = 'All';
+
+      function updateView() {
+        const query = searchInput.value.trim().toLowerCase();
+        let visibleCount = 0;
+
+        cards.forEach((card) => {
+          const category = card.getAttribute('data-category');
+          const text = card.textContent.toLowerCase();
+          const matchesFilter = activeFilter === 'All' || category === activeFilter;
+          const matchesSearch = !query || text.includes(query);
+
+          if (matchesFilter && matchesSearch) {
+            card.classList.remove('hidden');
+            visibleCount++;
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+
+        countLabel.textContent = `${visibleCount} ${visibleCount === 1 ? 'PACK' : 'PACKS'} READY`;
+      }
+
+      filterChips.forEach((chip) => {
+        chip.addEventListener('click', () => {
+          activeFilter = chip.getAttribute('data-filter');
+
+          filterChips.forEach((c) => {
+            c.classList.remove('bg-on-surface', 'text-surface');
+            c.classList.add('bg-surface-container-low', 'text-on-surface-variant', 'border', 'border-surface-variant/70');
+          });
+
+          chip.classList.remove('bg-surface-container-low', 'text-on-surface-variant', 'border', 'border-surface-variant/70');
+          chip.classList.add('bg-on-surface', 'text-surface');
+
+          updateView();
+        });
+      });
+
+      searchInput.addEventListener('input', updateView);
+    })();
+  </script>
+</body></html>

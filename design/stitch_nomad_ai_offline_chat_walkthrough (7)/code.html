@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>Emergency Triage &amp; Hypothermia — Nomad AI</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600&amp;family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "inverse-primary": "#ffb59d",
+            "on-tertiary-container": "#003421",
+            "on-primary": "#ffffff",
+            "surface-container": "#e5eeff",
+            "on-primary-fixed-variant": "#832700",
+            "outline": "#8f7066",
+            "on-primary-container": "#561600",
+            "on-tertiary-fixed": "#002113",
+            "tertiary-container": "#00a874",
+            "surface-bright": "#f8f9ff",
+            "on-secondary-fixed": "#001e2f",
+            "surface-container-lowest": "#ffffff",
+            "on-secondary-container": "#004666",
+            "tertiary-fixed": "#6ffbbe",
+            "on-secondary-fixed-variant": "#004c6e",
+            "secondary-container": "#39b8fd",
+            "on-surface": "#0b1c30",
+            "surface-container-high": "#dce9ff",
+            "background": "#f8f9ff",
+            "on-surface-variant": "#5b4138",
+            "surface": "#f8f9ff",
+            "surface-tint": "#ab3500",
+            "surface-dim": "#cbdbf5",
+            "inverse-on-surface": "#eaf1ff",
+            "secondary-fixed": "#c9e6ff",
+            "error": "#ba1a1a",
+            "inverse-surface": "#213145",
+            "tertiary": "#006c49",
+            "surface-variant": "#d3e4fe",
+            "on-tertiary": "#ffffff",
+            "error-container": "#ffdad6",
+            "primary-fixed": "#ffdbd0",
+            "on-primary-fixed": "#390c00",
+            "on-background": "#0b1c30",
+            "primary": "#ab3500",
+            "on-tertiary-fixed-variant": "#005236",
+            "secondary": "#006591",
+            "primary-container": "#ff5e1e",
+            "surface-container-highest": "#d3e4fe",
+            "primary-fixed-dim": "#ffb59d",
+            "tertiary-fixed-dim": "#4edea3",
+            "on-error": "#ffffff",
+            "secondary-fixed-dim": "#89ceff",
+            "surface-container-low": "#eff4ff",
+            "on-secondary": "#ffffff",
+            "on-error-container": "#93000a",
+            "outline-variant": "#e3beb3"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-sm": "0.5rem",
+            "space-xl": "2.25rem",
+            "margin": "1.5rem",
+            "margin-mobile": "1rem",
+            "space-xs": "0.25rem",
+            "gutter-mobile": "0.75rem",
+            "space-md": "1rem",
+            "space-lg": "1.5rem",
+            "gutter": "1rem"
+          },
+          "fontFamily": {
+            "display-lg": [
+              "Space Grotesk"
+            ],
+            "label-md": [
+              "JetBrains Mono"
+            ],
+            "headline-md": [
+              "Space Grotesk"
+            ],
+            "headline-lg": [
+              "Space Grotesk"
+            ],
+            "label-sm": [
+              "JetBrains Mono"
+            ],
+            "body-sm": [
+              "Plus Jakarta Sans"
+            ],
+            "headline-sm": [
+              "Space Grotesk"
+            ],
+            "body-lg": [
+              "Plus Jakarta Sans"
+            ],
+            "body-md": [
+              "Plus Jakarta Sans"
+            ],
+            "display-lg-mobile": [
+              "Space Grotesk"
+            ]
+          },
+          "fontSize": {
+            "display-lg": [
+              "44px",
+              {
+                "lineHeight": "52px",
+                "letterSpacing": "-0.03em",
+                "fontWeight": "700"
+              }
+            ],
+            "label-md": [
+              "12px",
+              {
+                "lineHeight": "16px",
+                "letterSpacing": "0.04em",
+                "fontWeight": "500"
+              }
+            ],
+            "headline-md": [
+              "22px",
+              {
+                "lineHeight": "28px",
+                "letterSpacing": "-0.01em",
+                "fontWeight": "600"
+              }
+            ],
+            "headline-lg": [
+              "30px",
+              {
+                "lineHeight": "38px",
+                "letterSpacing": "-0.02em",
+                "fontWeight": "600"
+              }
+            ],
+            "label-sm": [
+              "10px",
+              {
+                "lineHeight": "14px",
+                "letterSpacing": "0.06em",
+                "fontWeight": "600"
+              }
+            ],
+            "body-sm": [
+              "13px",
+              {
+                "lineHeight": "18px",
+                "letterSpacing": "0.01em",
+                "fontWeight": "400"
+              }
+            ],
+            "headline-sm": [
+              "18px",
+              {
+                "lineHeight": "24px",
+                "letterSpacing": "0em",
+                "fontWeight": "600"
+              }
+            ],
+            "body-lg": [
+              "17px",
+              {
+                "lineHeight": "24px",
+                "letterSpacing": "-0.01em",
+                "fontWeight": "400"
+              }
+            ],
+            "body-md": [
+              "15px",
+              {
+                "lineHeight": "22px",
+                "letterSpacing": "0em",
+                "fontWeight": "400"
+              }
+            ],
+            "display-lg-mobile": [
+              "34px",
+              {
+                "lineHeight": "40px",
+                "letterSpacing": "-0.02em",
+                "fontWeight": "700"
+              }
+            ]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+    }
+    .pb-safe {
+      padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md text-body-md antialiased min-h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="sticky top-0 z-40 bg-surface/80 backdrop-blur-xl shadow-sm w-full">
+<div class="flex justify-between items-center w-full px-4 py-2 max-w-md mx-auto">
+<button class="flex items-center gap-1 text-on-surface hover:bg-surface-container rounded-full px-2.5 py-1.5 active:scale-95 transition-all duration-200" type="button">
+<span class="material-symbols-outlined text-[20px]">arrow_back</span>
+<span class="font-label-md text-label-md font-semibold">Manual</span>
+</button>
+<h1 class="font-headline-sm text-headline-sm font-bold text-on-surface tracking-tight">Rapid Protocol</h1>
+<div class="flex items-center gap-1.5">
+<button aria-label="Bookmark offline protocol" class="p-2 rounded-full text-on-surface-variant hover:bg-surface-container hover:text-on-surface active:scale-95 transition-all duration-200" type="button">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">bookmark</span>
+</button>
+<button class="bg-error text-on-error font-label-sm text-label-sm px-3 py-1.5 rounded-full flex items-center gap-1 active:scale-95 transition-all duration-200" type="button">
+<span class="w-1.5 h-1.5 rounded-full bg-on-error animate-pulse"></span>
+<span>SOS</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 w-full max-w-md mx-auto px-margin-mobile pt-space-md pb-44 space-y-space-md">
+<!-- Guide Header Card -->
+<section class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm ring-1 ring-on-surface/5">
+<div class="flex flex-wrap items-center justify-between gap-2 mb-space-sm">
+<span class="inline-flex items-center gap-1.5 bg-error-container text-on-error-container font-label-sm text-label-sm px-2.5 py-1 rounded-full">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span>
+          CRITICAL · COLD EXPOSURE
+        </span>
+<span class="inline-flex items-center gap-1 bg-surface-container text-on-surface font-label-sm text-label-sm px-2.5 py-1 rounded-full">
+<span class="material-symbols-outlined text-[14px] text-tertiary" style="font-variation-settings: 'FILL' 1;">offline_pin</span>
+          100% OFFLINE
+        </span>
+</div>
+<h2 class="font-display-lg-mobile text-display-lg-mobile text-on-surface mb-2">
+        Emergency Triage &amp; Hypothermia
+      </h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-space-md">
+        Immediate field assessment and core rewarming protocol for sub-zero exposure.
+      </p>
+<div class="flex items-center gap-2 pt-3 border-t border-surface-container font-label-md text-label-md text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] text-primary-container">schedule</span>
+<span>4 Steps · 3 min read · Updated Local Pack</span>
+</div>
+</section>
+<!-- Warning Callout Banner -->
+<section class="bg-error-container/70 rounded-xl p-space-md flex items-start gap-3 ring-1 ring-error/20">
+<span class="material-symbols-outlined text-error text-[22px] shrink-0 mt-0.5" style="font-variation-settings: 'FILL' 1;">warning</span>
+<div>
+<p class="font-body-sm text-body-sm text-on-error-container leading-relaxed">
+<strong class="font-semibold">HANDLE GENTLY:</strong> Rough movement in severe hypothermia can trigger cardiac arrest. Keep patient horizontal.
+        </p>
+</div>
+</section>
+<!-- Numbered Step-by-Step Protocol Cards -->
+<section aria-label="Protocol Steps" class="space-y-gutter-mobile">
+<div class="flex items-center justify-between px-1">
+<h3 class="font-label-md text-label-md text-on-surface-variant">FIELD PROTOCOL</h3>
+<span class="font-label-sm text-label-sm text-primary-container" id="step-progress">0 / 3 COMPLETED</span>
+</div>
+<!-- Step 1 -->
+<article class="protocol-step bg-surface-container-lowest rounded-xl p-space-md shadow-sm ring-1 ring-on-surface/5 transition-all duration-200">
+<div class="flex items-start gap-3">
+<button aria-label="Mark Step 1 complete" class="step-check w-7 h-7 rounded-full bg-primary-container text-on-primary font-label-md text-label-md font-semibold flex items-center justify-center shrink-0 mt-0.5 active:scale-95 transition-all" onclick="toggleStep(this)" type="button">
+            1
+          </button>
+<div class="flex-1">
+<h4 class="font-headline-sm text-headline-sm text-on-surface mb-1">Assess Responsiveness &amp; ABCs</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">
+              Check airway, breathing, and pulse for a full 60 seconds (bradycardia is common).
+            </p>
+</div>
+</div>
+</article>
+<!-- Step 2 -->
+<article class="protocol-step bg-surface-container-lowest rounded-xl p-space-md shadow-sm ring-1 ring-on-surface/5 transition-all duration-200">
+<div class="flex items-start gap-3">
+<button aria-label="Mark Step 2 complete" class="step-check w-7 h-7 rounded-full bg-primary-container text-on-primary font-label-md text-label-md font-semibold flex items-center justify-center shrink-0 mt-0.5 active:scale-95 transition-all" onclick="toggleStep(this)" type="button">
+            2
+          </button>
+<div class="flex-1">
+<h4 class="font-headline-sm text-headline-sm text-on-surface mb-1">Isolate &amp; Strip Wet Layers</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">
+              Move out of wind/snow. Cut away wet clothing and place insulated pad underneath.
+            </p>
+</div>
+</div>
+</article>
+<!-- Step 3 -->
+<article class="protocol-step bg-surface-container-lowest rounded-xl p-space-md shadow-sm ring-1 ring-on-surface/5 transition-all duration-200">
+<div class="flex items-start gap-3">
+<button aria-label="Mark Step 3 complete" class="step-check w-7 h-7 rounded-full bg-primary-container text-on-primary font-label-md text-label-md font-semibold flex items-center justify-center shrink-0 mt-0.5 active:scale-95 transition-all" onclick="toggleStep(this)" type="button">
+            3
+          </button>
+<div class="flex-1">
+<h4 class="font-headline-sm text-headline-sm text-on-surface mb-1">Active Core Rewarming</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">
+              Apply chemical heat packs or warm water bottles to neck, armpits, and groin. Wrap in vapor barrier + sleeping bag.
+            </p>
+</div>
+</div>
+</article>
+</section>
+<!-- Quick Reference: Hypothermia Stages -->
+<section class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm ring-1 ring-on-surface/5">
+<div class="flex items-center justify-between mb-3">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Hypothermia Stages</h3>
+<span class="font-label-sm text-label-sm text-on-surface-variant bg-surface-container px-2 py-0.5 rounded-full">QUICK REF</span>
+</div>
+<div class="divide-y divide-surface-container">
+<div class="py-2.5 flex items-start justify-between gap-3">
+<div class="shrink-0">
+<span class="font-label-md text-label-md font-semibold text-secondary">Mild (32–35°C)</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant text-right">
+            Shivering, clumsy, slurred speech
+          </p>
+</div>
+<div class="py-2.5 flex items-start justify-between gap-3">
+<div class="shrink-0">
+<span class="font-label-md text-label-md font-semibold text-primary">Moderate (28–32°C)</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant text-right">
+            Shivering stops, confusion, drowsiness
+          </p>
+</div>
+<div class="py-2.5 flex items-start justify-between gap-3">
+<div class="shrink-0">
+<span class="font-label-md text-label-md font-semibold text-error">Severe (&lt;28°C)</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant text-right">
+            Unconscious, rigid, barely detectable pulse
+          </p>
+</div>
+</div>
+</section>
+</main>
+<!-- Sticky Bottom Action above BottomNavBar -->
+<div class="fixed bottom-[72px] left-0 w-full z-40 px-margin-mobile pointer-events-none">
+<div class="max-w-md mx-auto">
+<button class="pointer-events-auto w-full h-[52px] bg-primary-container text-on-primary rounded-full shadow-lg flex items-center justify-center gap-2 font-headline-sm text-headline-sm active:scale-[0.98] transition-all duration-200" type="button">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<span>Ask Nomad AI About This Protocol</span>
+</button>
+</div>
+</div>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 bg-surface/80 backdrop-blur-xl shadow-sm">
+<div class="flex justify-around items-center px-2 pb-safe pt-2 max-w-md mx-auto">
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-3 py-1.5 rounded-full hover:bg-surface-container hover:text-on-surface active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[22px]">chat</span>
+<span class="font-label-sm text-label-sm mt-0.5">TACTICAL</span>
+</a>
+<a aria-current="page" class="flex flex-col items-center justify-center bg-primary-container text-on-primary rounded-full px-3 py-1.5 active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[22px]" style="font-variation-settings: 'FILL' 1;">menu_book</span>
+<span class="font-label-sm text-label-sm mt-0.5">MANUAL</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-3 py-1.5 rounded-full hover:bg-surface-container hover:text-on-surface active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[22px]">map</span>
+<span class="font-label-sm text-label-sm mt-0.5">GRID MAP</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-3 py-1.5 rounded-full hover:bg-surface-container hover:text-on-surface active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[22px]">memory</span>
+<span class="font-label-sm text-label-sm mt-0.5">CORE</span>
+</a>
+</div>
+</nav>
+<script>
+    function toggleStep(btn) {
+      const card = btn.closest('.protocol-step');
+      const isDone = card.classList.toggle('step-done');
+      if (isDone) {
+        btn.classList.remove('bg-primary-container', 'text-on-primary');
+        btn.classList.add('bg-tertiary-container', 'text-on-tertiary-container');
+        btn.innerHTML = '<span class="material-symbols-outlined text-[16px]">check</span>';
+      } else {
+        const index = Array.from(document.querySelectorAll('.protocol-step')).indexOf(card) + 1;
+        btn.classList.add('bg-primary-container', 'text-on-primary');
+        btn.classList.remove('bg-tertiary-container', 'text-on-tertiary-container');
+        btn.textContent = index;
+      }
+      const completed = document.querySelectorAll('.protocol-step.step-done').length;
+      document.getElementById('step-progress').textContent = `${completed} / 3 COMPLETED`;
+    }
+  </script>
+</body></html>

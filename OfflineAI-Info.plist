@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- The rest of this file is GENERATED from the INFOPLIST_KEY_* build
+	     settings (GENERATE_INFOPLIST_FILE is still YES, and Xcode merges its
+	     keys into this one). Only keys Xcode has no INFOPLIST_KEY_ setting for
+	     belong here.
+
+	     UIBackgroundModes is one of them: there is no INFOPLIST_KEY_ equivalent,
+	     and without this key `allowsBackgroundLocationUpdates = true` throws at
+	     runtime. The breadcrumb trail needs it — otherwise iOS suspends the app
+	     the moment the phone goes in a pocket and the path jumps in a straight
+	     line from where you put it away to where you took it out. -->
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>location</string>
+	</array>
+
+	<!-- Bundled typefaces. Every file listed here must exist in App/Fonts or
+	     the app still launches and silently falls back to the system font,
+	     which looks like "the design didn't take" rather than like an error.
+	     All three families are SIL Open Font Licence; the licence texts ship
+	     beside them in App/Fonts. -->
+	<key>UIAppFonts</key>
+	<array>
+		<string>SpaceGrotesk-Regular.ttf</string>
+		<string>SpaceGrotesk-Medium.ttf</string>
+		<string>SpaceGrotesk-Bold.ttf</string>
+		<string>PlusJakartaSans-Regular.ttf</string>
+		<string>PlusJakartaSans-Medium.ttf</string>
+		<string>PlusJakartaSans-SemiBold.ttf</string>
+		<string>PlusJakartaSans-Bold.ttf</string>
+		<string>JetBrainsMono-Regular.ttf</string>
+		<string>JetBrainsMono-Medium.ttf</string>
+		<string>JetBrainsMono-SemiBold.ttf</string>
+	</array>
+</dict>
+</plist>
