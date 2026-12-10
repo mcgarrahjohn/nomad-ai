@@ -261,6 +261,17 @@ struct ChatView: View {
     }
 
     private func scrollToEnd(_ proxy: ScrollViewProxy) {
+        #if DEBUG
+        // `--chat-top` parks the thread at the first message instead. A chat
+        // opens at the newest message, which is right for reading and wrong
+        // for a screenshot: a long answer pushes the question that prompted
+        // it off the top, so the picture shows a reply to nothing.
+        if ProcessInfo.processInfo.arguments.contains("--chat-top"),
+           let first = chatStore.currentMessages.first {
+            DispatchQueue.main.async { proxy.scrollTo(first.id, anchor: .top) }
+            return
+        }
+        #endif
         guard let last = chatStore.currentMessages.last else { return }
         DispatchQueue.main.async {
             withAnimation(.easeOut(duration: 0.25)) {
