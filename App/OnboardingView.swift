@@ -114,27 +114,25 @@ struct OnboardingView: View {
         .statusBarHidden()
     }
 
-    /// The real header mark rather than a text chip, so the first thing
-    /// someone sees is the same logo every screen behind it carries.
+    /// The header's own mark, at the header's own sizes and with no pill
+    /// around it — the walkthrough was the one place the logo looked like
+    /// something else.
     ///
-    /// The capsule is light, not the dark one the status chip uses, so the
-    /// wordmark can stay Nomad.ink like it is on every other screen. Ink on a
-    /// dark capsule would be unreadable, and white would make this the one
-    /// place in the app where the logo is a different colour. Carrying the
-    /// light surface up here keeps the mark identical instead.
+    /// The wordmark is white rather than Nomad.ink because all four slide
+    /// photographs are dark behind it (measured luma 63-133), so ink would be
+    /// unreadable on every one. Nomad.ink is adaptive and already resolves to
+    /// near-white on a dark surface, so this is the same logo answering the
+    /// same question the theme does, not a second treatment.
     private var brandMark: some View {
-        HStack(spacing: 7) {
+        HStack(spacing: 10) {
             Image(systemName: "location.north.circle.fill")
-                .font(.system(size: 16))
+                .font(.system(size: 26))
                 .foregroundStyle(Nomad.ember)
             Text("Nomad AI")
-                .font(Nomad.headline(15))
-                .foregroundStyle(Nomad.ink)
+                .font(Nomad.headline(20))
+                .foregroundStyle(.white)
         }
-        .padding(.horizontal, 11)
-        .padding(.vertical, 6)
-        .background(Color.white.opacity(0.92), in: Capsule())
-        .overlay(Capsule().strokeBorder(Color.black.opacity(0.06)))
+        .shadow(color: .black.opacity(0.35), radius: 8, y: 1)
     }
 
     @ViewBuilder
