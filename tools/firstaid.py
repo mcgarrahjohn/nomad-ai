@@ -1,8 +1,13 @@
 import pymupdf, re, os, io, json, statistics, shutil
 from PIL import Image
 
-SRC = "/tmp/firstaid/4-02x1_2018.pdf"
-FIGDIR = "/Users/johnmcgarrah/Desktop/nomad-ai/App/figures"
+# Paths resolve from the repo, so this runs wherever it is cloned. The source
+# PDF is not redistributed here — point SRC at your own copy of TC 4-02.1, or
+# set FIRSTAID_PDF. Its outputs (App/figures, App/tc4-02-1.json) are committed,
+# so nothing below needs running to build the app.
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SRC = os.environ.get("FIRSTAID_PDF", os.path.join(REPO, "sources", "4-02x1_2018.pdf"))
+FIGDIR = os.path.join(REPO, "App", "figures")
 doc = pymupdf.open(SRC)
 
 # Figures, same method that worked for FM 21-76: the page's embedded image
@@ -94,7 +99,7 @@ for idx, (start, num, title) in enumerate(clean_bounds):
 out = {"title": "Army First Aid Manual", "designation": "TC 4-02.1",
        "note": "A United States Government work, not subject to copyright. Published January 2016; approved for public release. Supersedes FM 4-25.11 (2002) and has itself been superseded by ATP 4-02.11 (2026) — check current doctrine for anything critical.",
        "chapters": chapters}
-path = "/Users/johnmcgarrah/Desktop/nomad-ai/App/tc4-02-1.json"
+path = os.path.join(REPO, "App", "tc4-02-1.json")
 json.dump(out, open(path, "w"), ensure_ascii=False)
 figs = len([f for f in os.listdir(FIGDIR) if f.startswith("fa")])
 print(f"{len(chapters)} chapters, {sum(len(c['sections']) for c in chapters)} sections, "

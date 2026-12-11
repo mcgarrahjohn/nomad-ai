@@ -14,3 +14,7 @@ xcuserdata/
 
 # macOS
 .DS_Store
+
+# Python bytecode from running the tools/ scripts
+__pycache__/
+*.pyc

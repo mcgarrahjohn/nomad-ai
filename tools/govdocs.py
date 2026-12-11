@@ -187,6 +187,8 @@ try:
 except Exception as e:
     print("  SKIP EPA PDF:", e)
 
-path = "/Users/johnmcgarrah/Desktop/nomad-ai/App/govdocs.json"
+# Resolved from the repo so this runs wherever it is cloned.
+path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                    "App", "govdocs.json")
 json.dump({"documents": docs}, open(path, "w"), ensure_ascii=False)
 print(f"\n{len(docs)} documents, {os.path.getsize(path)/1024:.0f} KB")
