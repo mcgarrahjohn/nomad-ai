@@ -51,7 +51,7 @@ struct OnboardingView: View {
 
             VStack {
                 HStack {
-                    SignalChip(text: "NOMAD AI", dot: Nomad.ember)
+                    brandMark
                     Spacer()
                     SignalChip(text: "OFFLINE READY", dot: Nomad.meadow)
                 }
@@ -112,6 +112,29 @@ struct OnboardingView: View {
             }
         }
         .statusBarHidden()
+    }
+
+    /// The real header mark rather than a text chip, so the first thing
+    /// someone sees is the same logo every screen behind it carries.
+    ///
+    /// The capsule is light, not the dark one the status chip uses, so the
+    /// wordmark can stay Nomad.ink like it is on every other screen. Ink on a
+    /// dark capsule would be unreadable, and white would make this the one
+    /// place in the app where the logo is a different colour. Carrying the
+    /// light surface up here keeps the mark identical instead.
+    private var brandMark: some View {
+        HStack(spacing: 7) {
+            Image(systemName: "location.north.circle.fill")
+                .font(.system(size: 16))
+                .foregroundStyle(Nomad.ember)
+            Text("Nomad AI")
+                .font(Nomad.headline(15))
+                .foregroundStyle(Nomad.ink)
+        }
+        .padding(.horizontal, 11)
+        .padding(.vertical, 6)
+        .background(Color.white.opacity(0.92), in: Capsule())
+        .overlay(Capsule().strokeBorder(Color.black.opacity(0.06)))
     }
 
     @ViewBuilder
