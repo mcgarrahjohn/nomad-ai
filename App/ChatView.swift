@@ -696,7 +696,8 @@ struct MessageBubble: View {
             HStack(spacing: 6) {
                 Image(systemName: "location.north.circle.fill")
                     .font(.system(size: 13))
-                    .foregroundStyle(Nomad.ember)
+                    .symbolRenderingMode(.palette)
+                    .foregroundStyle(.white, Nomad.ember)
                 Text("NOMAD AI")
                     .font(Nomad.labelSM)
                     .tracking(Nomad.labelSMTracking)

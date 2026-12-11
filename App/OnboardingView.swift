@@ -127,7 +127,8 @@ struct OnboardingView: View {
         HStack(spacing: 10) {
             Image(systemName: "location.north.circle.fill")
                 .font(.system(size: 26))
-                .foregroundStyle(Nomad.ember)
+                .symbolRenderingMode(.palette)
+                .foregroundStyle(.white, Nomad.ember)
             Text("Nomad AI")
                 .font(Nomad.headline(20))
                 .foregroundStyle(.white)

@@ -359,9 +359,14 @@ struct NomadHeader: View {
 
     var body: some View {
         HStack(spacing: 10) {
+            // Palette, not monochrome: in monochrome a .circle.fill symbol
+            // draws its inner glyph as a cutout, so the arrow is whatever
+            // happens to be behind it. That reads as white on the light canvas
+            // by accident, and goes dark the moment the surface does.
             Image(systemName: "location.north.circle.fill")
                 .font(.system(size: 26))
-                .foregroundStyle(Nomad.ember)
+                .symbolRenderingMode(.palette)
+                .foregroundStyle(.white, Nomad.ember)
 
             Text("Nomad AI")
                 .font(Nomad.headline(20))
