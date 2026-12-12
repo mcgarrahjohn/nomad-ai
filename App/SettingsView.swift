@@ -15,6 +15,7 @@ struct SettingsView: View {
     @AppStorage("temperature") private var temperature = GenerationConfig.defaultTemperature
     @AppStorage("maxTokens") private var maxTokens = 0
     @State private var confirmClearChats = false
+    @State private var showPrivacy = false
 
     var body: some View {
         NavigationStack {
@@ -232,6 +233,19 @@ struct SettingsView: View {
             VStack(spacing: 0) {
                 row("Version", appVersion)
                 NomadDivider()
+                // Opens a sheet rather than a link: App Review wants the
+                // policy reachable in the app, and an app that works with no
+                // signal should not have one screen that needs one.
+                Button { showPrivacy = true } label: {
+                    Text("Privacy Policy")
+                        .font(Nomad.body(15, weight: .semibold))
+                        .foregroundStyle(Nomad.ember)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .padding(.vertical, 12)
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                NomadDivider()
                 Button {
                     UserDefaults.standard.set(false, forKey: "hasOnboarded")
                     NotificationCenter.default.post(name: .replayIntro, object: nil)
@@ -246,6 +260,7 @@ struct SettingsView: View {
                 .buttonStyle(.plain)
             }
         }
+        .sheet(isPresented: $showPrivacy) { PrivacyPolicyView() }
     }
 
     // MARK: Pieces
