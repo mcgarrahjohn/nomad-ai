@@ -16,6 +16,12 @@ struct PrivacyPolicyView: View {
         let id = UUID()
         let heading: String
         let body: String
+        /// Rendered as their own rows rather than "• " inside the paragraph:
+        /// inline bullets wrap back to the left margin and sit flush against
+        /// each other, which reads as one squashed block.
+        var bullets: [String] = []
+        /// A closing paragraph after the bullets, where there is one.
+        var after: String = ""
     }
 
     private let updated = "11 December 2026"
@@ -37,38 +43,25 @@ struct PrivacyPolicyView: View {
                 never leave it. Deleting the app removes all of it.
                 """),
         Section(heading: "When the app uses the network",
-                body: """
-                The app makes three kinds of request, all optional and all \
-                started by you:
-
-                • Downloading a model, once, from Hugging Face. After that the \
-                chat answers with the radio off.
-                • Downloading a map region — streets from OpenStreetMap, \
-                terrain from AWS Terrain Tiles — for an area you choose before \
-                you travel.
-                • A web search, only when you ask for one and only if a \
-                connection exists. The chat marks plainly when a result came \
-                from the web rather than from the phone.
-
+                body: "The app makes three kinds of request, all optional and all started by you:",
+                bullets: [
+                    "Downloading a model, once, from Hugging Face. After that the chat answers with the radio off.",
+                    "Downloading a map region — streets from OpenStreetMap, terrain from AWS Terrain Tiles — for an area you choose before you travel.",
+                    "A web search, only when you ask for one and only if a connection exists. The chat marks plainly when a result came from the web rather than from the phone.",
+                ],
+                after: """
                 These go directly from your phone to those providers. We are \
                 not in the middle and we receive nothing. Each provider will \
                 see your IP address, as any website does.
                 """),
         Section(heading: "Permissions, and why",
-                body: """
-                • Location — to show where you are, which way you are facing \
-                and the way back. If you turn on trail recording it keeps \
-                running while the phone is in your pocket, which iOS marks \
-                with the blue status bar indicator. Your position is never \
-                transmitted.
-                • Camera — only when you take a photo to ask about it. The \
-                photo is read by a model on the phone.
-                • Microphone — only when you use voice typing. Speech is \
-                transcribed on the phone by Whisper.
-
-                Every one of these can be refused, and the rest of the app \
-                keeps working.
-                """),
+                body: "",
+                bullets: [
+                    "Location — to show where you are, which way you are facing and the way back. If you turn on trail recording it keeps running while the phone is in your pocket, which iOS marks with the blue status bar indicator. Your position is never transmitted.",
+                    "Camera — only when you take a photo to ask about it. The photo is read by a model on the phone.",
+                    "Microphone — only when you use voice typing. Speech is transcribed on the phone by Whisper.",
+                ],
+                after: "Every one of these can be refused, and the rest of the app keeps working."),
         Section(heading: "Children",
                 body: """
                 The app collects no personal information from anyone, children \
@@ -100,9 +93,6 @@ struct PrivacyPolicyView: View {
                 SEO Designs
                 contact@seodesigns.com
                 PO Box 590007, San Francisco, CA 94159
-
-                The source code is at github.com/mcgarrahjohn/nomad-ai, where \
-                anything you think is wrong can be raised in the open.
                 """),
     ]
 
@@ -120,10 +110,33 @@ struct PrivacyPolicyView: View {
                             Text(s.heading)
                                 .font(Nomad.headlineSM)
                                 .foregroundStyle(Nomad.ink)
-                            Text(s.body)
-                                .font(Nomad.bodyMD)
-                                .foregroundStyle(Nomad.slate)
-                                .fixedSize(horizontal: false, vertical: true)
+                            if !s.body.isEmpty {
+                                Text(s.body)
+                                    .font(Nomad.bodyMD)
+                                    .foregroundStyle(Nomad.slate)
+                                    .fixedSize(horizontal: false, vertical: true)
+                            }
+                            if !s.bullets.isEmpty {
+                                VStack(alignment: .leading, spacing: 10) {
+                                    ForEach(s.bullets, id: \.self) { line in
+                                        HStack(alignment: .firstTextBaseline, spacing: 9) {
+                                            Text("•").foregroundStyle(Nomad.ember)
+                                            Text(line)
+                                                .fixedSize(horizontal: false, vertical: true)
+                                        }
+                                        .font(Nomad.bodyMD)
+                                        .foregroundStyle(Nomad.slate)
+                                    }
+                                }
+                                .padding(.top, 2)
+                            }
+                            if !s.after.isEmpty {
+                                Text(s.after)
+                                    .font(Nomad.bodyMD)
+                                    .foregroundStyle(Nomad.slate)
+                                    .fixedSize(horizontal: false, vertical: true)
+                                    .padding(.top, 2)
+                            }
                         }
                         .padding(16)
                         .frame(maxWidth: .infinity, alignment: .leading)

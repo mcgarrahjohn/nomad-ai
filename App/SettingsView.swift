@@ -261,6 +261,14 @@ struct SettingsView: View {
             }
         }
         .sheet(isPresented: $showPrivacy) { PrivacyPolicyView() }
+        #if DEBUG
+        // `--screen 4 --privacy` opens the sheet straight away, the same way
+        // `--sos` does on the header. It is several taps down a scrolling
+        // screen otherwise, which makes checking its layout tedious.
+        .onAppear {
+            if ProcessInfo.processInfo.arguments.contains("--privacy") { showPrivacy = true }
+        }
+        #endif
     }
 
     // MARK: Pieces
