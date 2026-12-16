@@ -177,9 +177,17 @@ struct NavigateView: View {
                     trueNorth.toggle()
                     UIImpactFeedbackGenerator(style: .light).impactOccurred()
                 } label: {
+                    // Switch arrows, not the status dot. With `icon: nil` the
+                    // badge falls back to a dot, which is what every readout
+                    // chip in the app wears — so this looked like something
+                    // being reported rather than something to press.
+                    //
+                    // The dot comes back when there is no fix, because then
+                    // the button really is inert: true north is computed from
+                    // position, so without one there is nothing to switch to.
                     NomadBadge(text: usingTrueNorth ? "TRUE NORTH" : "MAGNETIC NORTH",
                                tint: Nomad.glacial,
-                               icon: nil)
+                               icon: location.headingIsTrue ? "arrow.left.arrow.right" : nil)
                 }
                 .buttonStyle(.plain)
 
