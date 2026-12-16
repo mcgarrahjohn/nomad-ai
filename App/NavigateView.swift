@@ -15,14 +15,18 @@ struct NavigateView: View {
     @AppStorage("compassTrueNorth") private var trueNorth = false
     /// Which part of the compass is nailed down.
     ///
-    /// false (default) — the card is fixed N-up and the needle swings to your
-    /// bearing. Agrees with the map below, which is always drawn north-up.
-    /// true — the card turns so N points at real north and the needle is
-    /// pinned upright, the way the iPhone's own Compass behaves. The map is
+    /// true (default) — the card turns so N points at real north and the
+    /// needle is pinned upright, the way the iPhone's own Compass behaves.
+    /// false — the card is fixed N-up and the needle swings to your bearing,
+    /// which agrees with the map below, always drawn north-up. The map is
     /// deliberately NOT bound to this: a floating card read against a
     /// north-up chart is how map-and-compass work has always been done, and
     /// turning the map costs about twice the drawing for no real gain.
-    @AppStorage("compassHeadingUp") private var headingUpSetting = false
+    /// Defaults to the floating card. Both things a person brings to this
+    /// screen behave that way — the iPhone's own Compass, and a real compass,
+    /// where the needle holds north and the housing turns around it. Locking
+    /// north to the top is the unusual one, so it is the one you opt into.
+    @AppStorage("compassHeadingUp") private var headingUpSetting = true
     /// `--heading-up` forces the floating card on, so both states can be
     /// screenshotted without fighting the simulator's preference cache.
     private var headingUp: Bool {
