@@ -13,6 +13,24 @@ struct NavigateView: View {
     /// places and the nearest-water line follow the same setting, so nothing
     /// on this screen is ever quoted in a different north from the dial.
     @AppStorage("compassTrueNorth") private var trueNorth = false
+    /// Which part of the compass is nailed down.
+    ///
+    /// false (default) — the card is fixed N-up and the needle swings to your
+    /// bearing. Agrees with the map below, which is always drawn north-up.
+    /// true — the card turns so N points at real north and the needle is
+    /// pinned upright, the way the iPhone's own Compass behaves. The map is
+    /// deliberately NOT bound to this: a floating card read against a
+    /// north-up chart is how map-and-compass work has always been done, and
+    /// turning the map costs about twice the drawing for no real gain.
+    @AppStorage("compassHeadingUp") private var headingUpSetting = false
+    /// `--heading-up` forces the floating card on, so both states can be
+    /// screenshotted without fighting the simulator's preference cache.
+    private var headingUp: Bool {
+        #if DEBUG
+        if ProcessInfo.processInfo.arguments.contains("--heading-up") { return true }
+        #endif
+        return headingUpSetting
+    }
     // 42km across on a fresh install. 100km was wide enough to orient — the
     // nearest towns and which way they lie — but it showed nothing of where
     // you are standing, and streets only start drawing below 8km. 42 keeps
@@ -164,6 +182,24 @@ struct NavigateView: View {
                                icon: nil)
                 }
                 .buttonStyle(.plain)
+
+                // Locks the card N-up, or lets it float to north. The pin is
+                // filled while the card is locked, which is the state it acts
+                // on, not the one it would switch to.
+                Button {
+                    headingUpSetting.toggle()
+                    UIImpactFeedbackGenerator(style: .light).impactOccurred()
+                } label: {
+                    Image(systemName: headingUp ? "pin.slash" : "pin.fill")
+                        .font(.system(size: 13, weight: .semibold))
+                        .foregroundStyle(headingUp ? Nomad.slate : Nomad.ember)
+                        .frame(width: 30, height: 26)
+                        .background(headingUp ? Nomad.tile : Nomad.emberPale, in: Capsule())
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(headingUp ? "North floats. Lock north to the top."
+                                              : "North locked to the top. Let it float.")
             }
 
             ZStack {
@@ -181,14 +217,21 @@ struct NavigateView: View {
                 // Ticks every 15°, barely longer at the cardinals. These used
                 // to be heavy ink marks; the design's are hairlines that let
                 // the needle be the only strong thing on the face.
-                ForEach(0..<24, id: \.self) { i in
-                    let isCardinal = i % 6 == 0
-                    Capsule()
-                        .fill(Nomad.faint.opacity(0.55))
-                        .frame(width: 1.2, height: isCardinal ? 8 : 5)
-                        .offset(y: isCardinal ? -108 : -110)
-                        .rotationEffect(.degrees(Double(i) * 15))
+                // The ring turns with the lettering when the card floats: the
+                // marks at the cardinals are longer than the rest, so leaving
+                // them put would have stranded four long ticks at screen
+                // N/E/S/W while the letters moved away from them.
+                ZStack {
+                    ForEach(0..<24, id: \.self) { i in
+                        let isCardinal = i % 6 == 0
+                        Capsule()
+                            .fill(Nomad.faint.opacity(0.55))
+                            .frame(width: 1.2, height: isCardinal ? 8 : 5)
+                            .offset(y: isCardinal ? -108 : -110)
+                            .rotationEffect(.degrees(Double(i) * 15))
+                    }
                 }
+                .rotationEffect(.degrees(headingUp ? -dialAngle : 0))
 
                 // A compass needle, not an arrow glyph: an ember point and a
                 // pale counterweight on the far side of the pivot. It reaches
@@ -200,24 +243,39 @@ struct NavigateView: View {
                         .fill(Nomad.keyline)
                 }
                 .frame(width: 248, height: 248)
-                // The face is fixed with N at the top and the needle swings
-                // to the bearing, the way a compass in your hand behaves.
+                // LOCKED: the card is fixed N-up and the needle carries the
+                // bearing, so the ember point shows the way you are facing.
+                // This is a heading indicator, not a magnetic needle — a
+                // needle in your hand holds north and the housing turns around
+                // it, which is the other mode.
+                //
+                // FLOATING: the needle is pinned up and the card turns under
+                // it, which is what the iPhone's Compass does.
                 //
                 // This modifier belongs to the NEEDLE. It once slipped onto
                 // the labels below, which froze the needle and set the
                 // lettering spinning — facing west put E at the top.
-                .rotationEffect(.degrees(dialAngle))
+                .rotationEffect(.degrees(headingUp ? 0 : dialAngle))
 
                 // Drawn AFTER the needle, so a needle swinging past a letter
-                // passes behind it and the letter stays readable. Placed by
-                // offset rather than rotation, so every letter stays upright —
-                // rotating them put E on its side and S upside down.
-                ForEach(Array(Self.cardinalLabels.enumerated()), id: \.offset) { _, item in
-                    Text(item.text)
-                        .font(Nomad.label(item.size, weight: item.weight))
-                        .foregroundStyle(item.colour)
-                        .offset(x: item.x, y: item.y)
+                // passes behind it and the letter stays readable.
+                //
+                // Locked, each letter is simply offset into place and sits
+                // upright. Floating, the whole ring turns by -dialAngle and
+                // every letter turns back by the same amount, so N travels
+                // round to true north while staying the right way up —
+                // rotating them without that counter-turn put E on its side
+                // and S upside down.
+                ZStack {
+                    ForEach(Array(Self.cardinalLabels.enumerated()), id: \.offset) { _, item in
+                        Text(item.text)
+                            .font(Nomad.label(item.size, weight: item.weight))
+                            .foregroundStyle(item.colour)
+                            .rotationEffect(.degrees(headingUp ? dialAngle : 0))
+                            .offset(x: item.x, y: item.y)
+                    }
                 }
+                .rotationEffect(.degrees(headingUp ? -dialAngle : 0))
             }
             // Linear, not easeOut: each update ease-outs to a stop, and a
             // stream of them reads as a series of little arrivals rather than
